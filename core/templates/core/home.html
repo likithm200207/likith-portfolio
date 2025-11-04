@@ -1,0 +1,44 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>Likith — Portfolio</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+
+<body>
+    <header>
+        <h1>Hi — I'm Likith</h1>
+    </header>
+    <section id="about">
+        <p>Short intro about you.</p>
+    </section>
+
+    <section id="skills">
+        <h2>Skills</h2>
+        <ul>
+            {% for s in skills %}<li>{{ s.name }} — {{ s.level }}%</li>{% empty %}<li>No skills yet</li>{% endfor %}
+        </ul>
+    </section>
+
+    <section id="projects">
+        <h2>Projects</h2>
+        {% for p in projects %}
+        <article>
+            <h3>{{ p.title }}</h3>
+            <p>{{ p.description }}</p>
+            <p><small>{{ p.tech_stack }}</small></p>
+            {% if p.github_link %}<a href="{{ p.github_link }}" target="_blank">GitHub</a>{% endif %}
+            {% if p.live_demo %}<a href="{{ p.live_demo }}" target="_blank">Live</a>{% endif %}
+        </article>
+        {% empty %}<p>No projects yet</p>{% endfor %}
+    </section>
+
+    <section id="contact">
+        <h2>Contact me</h2>
+        <form method="post">{% csrf_token %}{{ form.as_p }}<button type="submit">Send</button></form>
+    </section>
+</body>
+
+</html>
